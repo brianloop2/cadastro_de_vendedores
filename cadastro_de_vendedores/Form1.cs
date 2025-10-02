@@ -53,59 +53,56 @@ namespace cadastro_de_vendedores
                 mensagemErro += "O campo Nome é obrigatório.\n";
             }
 
-            // Validação do telefone
-            // Remove todos os caracteres não numéricos para a validação
-            string telefoneLimpo = new string(telefone.Where(char.IsDigit).ToArray());
+            //// Validação do telefone
+            //// Remove todos os caracteres não numéricos para a validação
+            //string telefoneLimpo = new string(telefone.Where(char.IsDigit).ToArray());
 
-            // Expressão regular para telefone brasileiro (DDD com 2 a 3 dígitos e número com 8 ou 9)
-            string padraoTelefone = @"^\d{10,11}$";
+            //// Expressão regular para telefone brasileiro (DDD com 2 a 3 dígitos e número com 8 ou 9)
+            //string padraoTelefone = @"^\d{10,11}$";
 
-            if (string.IsNullOrWhiteSpace(telefone))
-            {
-                mensagemErro += "O campo Telefone é obrigatório.\n";
-            }
-            else if (!Regex.IsMatch(telefoneLimpo, padraoTelefone))
-            {
-                mensagemErro += "O número de telefone inserido é inválido.\n";
-            }
+            //if (string.IsNullOrWhiteSpace(telefone))
+            //{
+            //    mensagemErro += "O campo Telefone é obrigatório.\n";
+            //}
+            //else if (!Regex.IsMatch(telefoneLimpo, padraoTelefone))
+            //{
+            //    mensagemErro += "O número de telefone inserido é inválido.\n";
+            //}
 
-            // 3. Exibição dos resultados
-            if (string.IsNullOrEmpty(mensagemErro))
-            {
-                // Se não houver erros, exibe uma mensagem de sucesso
-                MessageBox.Show("Dados validados com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                // Se houver erros, exibe a mensagem de erro
-                MessageBox.Show(mensagemErro, "Erro de Validação", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            //conexao com meu banco de dados
+            //// 3. Exibição dos resultados
+            //if (string.IsNullOrEmpty(mensagemErro))
+            //{
+            //    // Se não houver erros, exibe uma mensagem de sucesso
+            //    MessageBox.Show("Dados validados com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
+            //else
+            //{
+            //    // Se houver erros, exibe a mensagem de erro
+            //    MessageBox.Show(mensagemErro, "Erro de Validação", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
+            ////conexao com meu banco de dados
 
-
-            string conexaoBanco = "server=localhost;user id=root;passaword=;database=db_clientes";      //conexxao local
-
-            using (MySqlConnection conexao = new MySqlConnection(conexaoBanco))
+            using (MySqlConnection conexao = new MySqlConnection())
             {
                 try
                 {
                     conexao.Open();
-                    string query = "INSERT INTO ########## (nome, telefone) VALUES (@nome, @telefone)";
+                    string query = "INSERT INTO tb_vendedor (nome, telefone) VALUES (@nome, @telefone)";
 
-                    MySqlCommand cmd = new MySqlCommand(query, conexao);    //variavel declarada encima
+                    MySqlCommand cmd = new MySqlCommand(query, conexao);  
                     cmd.Parameters.AddWithValue("@nome", nome);
                     cmd.Parameters.AddWithValue("@telefone", telefone);
 
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Vendedor cadastrado com sucesso");      //mensagem de sucesso
-                    textBoxNomeVendedor.Clear();    //limpa os 'textBox' preenchidos
+                    MessageBox.Show("Vendedor cadastrado com sucesso"); 
+                    textBoxNomeVendedor.Clear();   
                     textBoxTelefoneVendedor.Clear();
 
-                    textBoxNomeVendedor.Focus();    //Aponta o cursor para ele depois de limpar tudo
+                    textBoxNomeVendedor.Focus();
 
-                    conexao.Close();    //fecha o banco de dados
+                    conexao.Close(); 
                 }
-                //messagem de erro (caso a conexao falhar)
+                
                 catch (Exception ex)
                 {
                     MessageBox.Show("Erro ao enviar os dados, erro de conexão de banco de dados" + ex.Message);
